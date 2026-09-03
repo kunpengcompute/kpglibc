@@ -89,8 +89,6 @@ kpglibc遵循 LGPL-2.1许可证与Apache-2.0许可证，具体请参见[LICENSE�
 
 ## 致谢
 
-kpglibc由华为公司的下列部门联合贡献：
-
- - 鲲鹏计算Boostkit开发部
+kpglibc由华为公司主导贡献。
 
 感谢来自社区的每一个PR，欢迎贡献kpglibc！
