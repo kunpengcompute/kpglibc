@@ -1,5 +1,7 @@
 # kpglibc介绍
 
+本文档介绍kpglibc，基于华为鲲鹏处理器利用向量化指令集对Glibc中的字符串操作函数、内存操作函数和时间操作函数进行性能优化，适用于在鲲鹏920新型号处理器、鲲鹏950处理器上进行Glibc性能优化的开发者。
+
 ## 最新消息
 
 - [2026.06.30]：发布v1.0.4版本，针对鲲鹏950处理器持续优化memcmp函数。
@@ -64,10 +66,10 @@ kpglibc安装使能步骤请参见《[安装指南](docs/zh/installation_guide.m
 
 | 资源名称 | 资源简介 |
 | --- | --- |
-| [版本说明书](docs/zh/release_notes.md) | 提供kpglibc每个发布版本的基础信息和特性更新信息。 |
-| [安装指南](docs/zh/installation_guide.md) | 提供kpglibc编译安装的详细指导。 |
-| [快速入门](docs/zh/quick_start.md) | 提供kpglibc使能并验证加速能力的快速入门指导。 |
-| [API参考](docs/zh/api_reference.md) | 提供接口说明、接口调用示例等。 |
+| 《[版本说明书](docs/zh/release_notes.md)》 | 提供kpglibc每个发布版本的基础信息和特性更新信息。 |
+| 《[安装指南](docs/zh/installation_guide.md)》 | 提供kpglibc编译安装的详细指导。 |
+| 《[快速入门](docs/zh/quick_start.md)》 | 提供kpglibc使能并验证加速能力的快速入门指导。 |
+| 《[API参考](docs/zh/api_reference.md)》 | 提供接口说明、接口调用示例等。 |
 
 ## 免责声明
 
@@ -81,7 +83,7 @@ kpglibc遵循 LGPL-2.1许可证与Apache-2.0许可证，具体请参见[LICENSE�
 
 ## 贡献指南
 
-如果使用过程中有任何问题，或者需要反馈特性需求和bug报告，可以提交issues联系我们，具体贡献方法可参考[这里](https://gitcode.com/boostkit/community/blob/master/docs/contributor/contributing.md)。
+如果使用过程中有任何问题，或者需要反馈特性需求和bug报告，可以提交issues联系我们，具体贡献方法可参考[贡献指南](https://gitcode.com/boostkit/community/blob/master/docs/contributor/contributing.md)。
 
 ## 建议与交流
 

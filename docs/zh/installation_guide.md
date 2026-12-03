@@ -1,5 +1,7 @@
 # 安装指南
 
+本文档介绍kpglibc的源码编译安装与卸载方法，涵盖已验证环境范围、编译安装步骤、编译后验证及卸载操作，适用于需要在鲲鹏系列处理器环境安装kpglibc的用户。
+
 ## 已验证环境
 
 为保证您可以顺利安全地使用kpglibc，请确保所使用的环境信息在已验证环境范围内。
@@ -10,7 +12,7 @@
 |openEuler 24.03 LTS SP2|鲲鹏950处理器|GCC 12.3.1|
 |Debian 12|鲲鹏950处理器|GCC 12.2.0|
 
-openEuler操作系统[获取链接](https://www.openeuler.openatom.cn/zh/download/?archive=true)。
+openEuler操作系统[openEuler下载页面](https://www.openeuler.openatom.cn/zh/download/?archive=true)。
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
 >
@@ -43,7 +45,7 @@ openEuler操作系统[获取链接](https://www.openeuler.openatom.cn/zh/downloa
 
 执行**ll output**命令查看so，回显如下结果说明编译成功。
 
-```text
+```output
 lrwxrwxrwx 1 root root    24 Mar  5 11:27 libkpglibc_neon.so -> libkpglibc_neon.so.1.0.3
 -rwxr-xr-x 1 root root 67376 Mar  5 11:27 libkpglibc_neon.so.1.0.3
 lrwxrwxrwx 1 root root    27 Mar  5 11:27 libkpglibc_sve_950.so -> libkpglibc_sve_950.so.1.0.3
