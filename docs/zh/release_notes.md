@@ -4,8 +4,9 @@
 
 ### 产品版本信息
 
-| 产品名称 | Kunpeng BoostKit |
+| 项目 | 内容 |
 | --- | --- |
+| 产品名称 | Kunpeng BoostKit |
 | 产品版本 | 26.1.RC1 |
 | 软件名称 | kpglibc（Kunpeng Glibc） |
 | 软件包版本 | 1.0.4 |
