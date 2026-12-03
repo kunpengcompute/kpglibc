@@ -37,13 +37,13 @@
 
 **修改特性**
 
-针对鲲鹏920系列处理器持续优化memcpy/memset函数，在小字节场景有加速效果。
+针对鲲鹏920新型号处理器持续优化memcpy/memset函数，在小字节场景有加速效果。
 
 ### V1.0.1
 
 **新增特性**
 
-基于鲲鹏920系列处理器优化Glibc常用的7个函数（strcpy、strcmp、memchr、memcmp、gettimeofday、memcpy、memset）。
+基于鲲鹏920新型号处理器优化Glibc常用的7个函数（strcpy、strcmp、memchr、memcmp、gettimeofday、memcpy、memset）。
 
 ## 版本配套文档
 
