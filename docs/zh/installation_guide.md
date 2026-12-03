@@ -63,3 +63,9 @@ lrwxrwxrwx 1 root root    24 Mar  5 11:27 libkpglibc_time.so -> libkpglibc_time.
 ```bash
 rm -rf ./kpglibc
 ```
+
+## 修订记录
+
+| 文档版本|发布日期 | 修改说明 |
+| ------| -------|---------|
+| 01| 2026-06-30 | 第一次正式发布。|

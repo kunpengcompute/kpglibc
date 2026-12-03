@@ -28,3 +28,9 @@ kpglibc（Kunpeng GNU C Library）基于鲲鹏920/950系列处理器，利用向
 
   >![](public_sys-resources/icon-note.gif) **说明：** 
   >编译测试代码时需要启用O3编译选项。如果需要使用gettimeofday或clock\_gettime函数，请LD\_PRELOAD覆盖加载libkpglibc\_time.so。
+
+## 修订记录
+
+| 文档版本|发布日期 | 修改说明 |
+| ------| -------|---------|
+| 01| 2026-06-30 | 第一次正式发布。|
