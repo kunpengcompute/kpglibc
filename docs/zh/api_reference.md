@@ -1,5 +1,7 @@
 # API参考
 
+本文档介绍kpglibc库已优化的函数，逐一给出各函数的函数定义、参数说明、返回值与示例代码，适用于在鲲鹏平台下使用kpglibc库进行C语言开发的用户。
+
 ## 函数说明
 
 kpglibc库已优化函数如[**表 1** kpglibc库已优化函数列表](#kpglibc库已优化函数列表)所示。
@@ -375,7 +377,7 @@ Source: HHello, World!
 
 **函数定义**
 
-```C
+```c
 void *memset(void *ptr, int value, size_t num);
 ```
 
@@ -399,7 +401,7 @@ void *memset(void *ptr, int value, size_t num);
 
 **ZVA块测试**<a id="ZVA_TEST"></a>
 
-```C
+```c
 #include <stdio.h>
 #include <stdint.h>
 int main() {
@@ -426,13 +428,13 @@ gcc test_zva.c -o test_zva
 
 运行结果如下所示。
 
-```bash
+```output
 DC ZVA block size: 64 bytes
 ```
 
 **示例**
 
-```C
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -562,3 +564,9 @@ int main()
 ```text
 当前时间：***秒 ***纳秒
 ```
+
+## 修订记录
+
+| 文档版本|发布日期 | 修改说明 |
+| ------| -------|---------|
+| 01| 2026-06-30 | 第一次正式发布。|
