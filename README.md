@@ -24,6 +24,7 @@ kpglibc/
 │   │   ├── release_notes.md        # 版本说明书
 │   └── LICENSE                     # 文档LICENSE文件
 ├── include/                        # 对外接口头文件
+├── spec/                           # RPM构建文件与打包说明
 ├── src/                            # 源代码
 │   ├── basic/                      # 公共基础代码
 │   ├── core_neon/                  # NEON优化实现
@@ -56,7 +57,7 @@ kpglibc/
 
 ## 环境部署
 
-kpglibc安装使能步骤请参见《[安装指南](docs/zh/installation_guide.md)》。
+kpglibc支持源码构建和RPM安装，详细步骤请参见《[安装指南](docs/zh/installation_guide.md)》。
 
 ## 快速入门
 
@@ -67,7 +68,7 @@ kpglibc安装使能步骤请参见《[安装指南](docs/zh/installation_guide.m
 | 资源名称 | 资源简介 |
 | --- | --- |
 | 《[版本说明书](docs/zh/release_notes.md)》 | 提供kpglibc每个发布版本的基础信息和特性更新信息。 |
-| 《[安装指南](docs/zh/installation_guide.md)》 | 提供kpglibc编译安装的详细指导。 |
+| 《[安装指南](docs/zh/installation_guide.md)》 | 提供kpglibc源码构建、RPM安装及卸载指导。 |
 | 《[快速入门](docs/zh/quick_start.md)》 | 提供kpglibc使能并验证加速能力的快速入门指导。 |
 | 《[API参考](docs/zh/api_reference.md)》 | 提供接口说明、接口调用示例等。 |
 

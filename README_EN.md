@@ -22,6 +22,7 @@ kpglibc/
 │   │   ├── release_notes.md        # Release notes
 │   └── LICENSE                     # Document license
 ├── include/                        # Header file of external interfaces
+├── spec/                           # RPM build file and packaging guide
 ├── src/                            # Source code
 │   ├── basic/                      # Public basic code
 │   ├── core_neon/                  # NEON optimization implementation
@@ -54,7 +55,7 @@ kpglibc/
 
 ## Environment Deployment
 
-To install and enable kpglibc, refer to [Installation Guide](docs/en/installation_guide.md).
+kpglibc supports source builds and RPM installation. See the [Installation Guide](docs/en/installation_guide.md) for details.
 
 ## Quick Start
 
@@ -65,7 +66,7 @@ After installing kpglibc, refer to [Quick Start](docs/en/quick_start.md) to veri
 | Name | Description |
 | --- | --- |
 | [Release Notes](docs/en/release_notes.md) | Provides basic information and feature updates of each kpglibc version. |
-| [Installation Guide](docs/en/installation_guide.md) | Describes how to compile and install kpglibc. |
+| [Installation Guide](docs/en/installation_guide.md) | Describes source builds, RPM installation, and uninstallation. |
 | [Quick Start](docs/en/quick_start.md) | Provides guidance on how to quickly enable and verify the kpglibc feature. |
 | [API Reference](docs/en/api_reference.md)| Provides API descriptions and API calling examples. |
 

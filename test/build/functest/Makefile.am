@@ -19,6 +19,7 @@ GMOCK_DIR = ../../googletest-release-1.8.0/googlemock
 # Source file of function
 KPGLIBC_modules_DIR = ../../..
 TEST_modules_DIR = ../../
+KPGLIBC_RPM_LIBDIR ?= /usr/local/kpglibc/lib
 
 # Header files path
 KPGLIBC_DIR += -I $(GTEST_DIR)/include/
@@ -29,7 +30,6 @@ KPGLIBC_DIR += -I $(TEST_modules_DIR)/common/functest/
 KPGLIBC_DIR += -I $(KPGLIBC_modules_DIR)/include/
 
 ifeq ($(rpm), y)
-KPGLIBC_DIR += -I /usr/local/ksl/include/
 CFLAGS += -DLIB_GLIBC_NAME=\"libkpglibc.so\" -DLIB_GLIBC_TIME_NAME=\"libkpglibc_time.so\"
 CXXFLAGS += -DLIB_GLIBC_NAME=\"libkpglibc.so\" -DLIB_GLIBC_TIME_NAME=\"libkpglibc_time.so\"
 else
@@ -56,7 +56,7 @@ SRC_FILES_DIRS += $(TEST_modules_DIR)/common/functest/
 
 # Static and shared libraries that need to be linked to the program.
 ifeq ($(rpm), y)
-LD_LIBRARIES := -L$(TEST_modules_DIR)/test_tool_bins/gtest -L/usr/local/ksl/lib/ -Wl,-rpath /usr/local/ksl/lib/ -Wl,-rpath /usr/local/lib64/ -L/usr/local/lib64/
+LD_LIBRARIES := -L$(TEST_modules_DIR)/test_tool_bins/gtest -L$(KPGLIBC_RPM_LIBDIR) -Wl,-rpath,$(KPGLIBC_RPM_LIBDIR) -Wl,-rpath,/usr/local/lib64/ -L/usr/local/lib64/
 else
 LD_LIBRARIES := -L$(TEST_modules_DIR)/test_tool_bins/gtest -L$(KPGLIBC_modules_DIR)/output/ -Wl,-rpath $(KPGLIBC_modules_DIR)/output/
 endif
@@ -103,8 +103,17 @@ endif
 all : $(PROGRAM)
 run:
 	env LD_LIBRARY_PATH=$(KPGLIBC_modules_DIR)/output/ ./kpglibc_functest --gtest_filter=$(FILTER)
+# The RPM only installs time routines on verified CPU and OS combinations.
+RPM_FILTER = $(FILTER)
+ifeq ($(wildcard $(KPGLIBC_RPM_LIBDIR)/libkpglibc_time.so),)
+ifeq ($(filter-out *,$(func)),)
+RPM_FILTER = $(FILTER)-ClockGetTimeFuncTest.*:GetTimeOfDayFuncTest.*
+endif
+endif
+
 rrun:
-	env LD_LIBRARY_PATH=/usr/local/ksl/lib/ ./kpglibc_functest --gtest_filter=$(FILTER)
+	rpm -V kpglibc
+	env LD_LIBRARY_PATH=$(KPGLIBC_RPM_LIBDIR) ./kpglibc_functest --gtest_filter='$(RPM_FILTER)'
 
 clean :
 	@-$(RM) *.d *.a *.so
