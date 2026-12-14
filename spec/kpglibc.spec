@@ -19,8 +19,8 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  /usr/bin/xmllint
-Requires(pre):  /usr/bin/awk /usr/bin/readlink
-Requires(post): /usr/bin/awk /usr/bin/readlink /usr/bin/ln /usr/bin/rm
+Requires(pre):  /usr/bin/awk /usr/bin/readlink /usr/bin/rpm
+Requires(post): /usr/bin/awk /usr/bin/readlink /usr/bin/ln /usr/bin/rm /usr/bin/rpm
 Requires(preun): /usr/bin/readlink /usr/bin/rm
 Requires(verify): /usr/bin/awk /usr/bin/readlink
 
@@ -60,14 +60,20 @@ link="$lib/libkpglibc.so"
 selected="libkpglibc_$variant.so.%{version}"
 }
 
-# Accept both direct and intermediate KPGLIBC symlink targets.
+# The generic link is generated at install time. Check its target against the RPM file list.
 %define check_kpglibc_link %{expand:
+kpglibc_owns() {
+    rpm -ql %{name} | path="$1" awk '$0 == ENVIRON["path"] { found = 1 } END { exit !found }'
+}
 if [ -e "$link" ] || [ -L "$link" ]; then
     target=$(readlink "$link" || :)
-    if ! awk -v name="${target#%{kpglibc_libdir}/}" 'BEGIN {
-        exit (name !~ /^libkpglibc_(neon|sve|sve_950)[.]so([.][0-9]+[.][0-9]+[.][0-9]+)?$/)
-    }'; then
-        echo "Refusing to replace $link" >&2
+    target=${target#%{kpglibc_libdir}/}
+    case "$target" in
+        libkpglibc_neon.so.*|libkpglibc_sve.so.*|libkpglibc_sve_950.so.*) ;;
+        *) target= ;;
+    esac
+    if [ -z "$target" ] || ! kpglibc_owns "$lib/$target"; then
+        echo "Refusing to replace $link. Check its target and back it up before retrying." >&2
         exit 1
     fi
 fi
@@ -94,33 +100,37 @@ esac
 %pre
 %{select_kpglibc}
 %{check_kpglibc_link}
-if [ "$1" -eq 1 ]; then
-    set -- "$link" "$lib/libkpglibc_time.so"
-    for name in %{kpglibc_variants} time; do
-        set -- "$@" "$lib/libkpglibc_$name.so.%{version}"
-    done
-    for path do
-        if [ -e "$path" ] || [ -L "$path" ]; then
-            echo "Refusing to replace existing KPGLIBC file: $path" >&2
-            exit 1
-        fi
-    done
-fi
+set -- "$lib/libkpglibc_time.so"
+for name in %{kpglibc_variants} time; do
+    set -- "$@" "$lib/libkpglibc_$name.so.%{version}"
+done
+for path do
+    if { [ -e "$path" ] || [ -L "$path" ]; } && ! kpglibc_owns "$path"; then
+        echo "Refusing to replace unowned KPGLIBC file: $path" >&2
+        exit 1
+    fi
+done
 
 %post
 set -e
 %{select_kpglibc}
 %{check_kpglibc_link}
 %{select_kpglibc_time}
-test -s "$lib/$selected"
-ln -sfnT "$selected" "$link"
+post_error() {
+    echo "KPGLIBC: $1. Fix the problem and reinstall with rpm -Uvh --replacepkgs <RPM>." >&2
+    exit 1
+}
+test -s "$lib/$selected" || post_error "Missing or empty library $lib/$selected"
+ln -sfnT "$selected" "$link" || post_error "Cannot link $link to $selected"
 for name in %{kpglibc_variants}; do
     if [ "$name" != "$variant" ]; then
-        rm -f "$lib/libkpglibc_$name.so.%{version}"
+        path="$lib/libkpglibc_$name.so.%{version}"
+        rm -f "$path" || post_error "Cannot remove $path"
     fi
 done
 if [ "$keep_time" = no ]; then
-    rm -f "$lib/libkpglibc_time.so" "$lib/libkpglibc_time.so.%{version}"
+    rm -f "$lib/libkpglibc_time.so" "$lib/libkpglibc_time.so.%{version}" ||
+        post_error "Cannot remove the time library from $lib"
 fi
 
 %preun

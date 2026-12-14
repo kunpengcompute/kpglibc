@@ -10,7 +10,7 @@
 | 鲲鹏 920 新型号 | `0x48` | `0xd02` | `libkpglibc_sve.so.1.0.4` | openEuler 22.03 LTS SP3 |
 | 鲲鹏 950 | `0x48` | `0xd06` | `libkpglibc_sve_950.so.1.0.4` | openEuler 24.03 LTS SP2、Debian 12 |
 
-CPU 无法识别时，RPM 拒绝安装。系统信息来自 `/etc/os-release`。openEuler 必须精确匹配版本和 SP，Debian 按 `VERSION_ID=12` 匹配。系统信息缺失或不匹配时，字符串和内存优化库仍可安装。
+CPU 无法识别时，RPM 拒绝安装。系统信息来自 `/etc/os-release`。openEuler 同时匹配 `VERSION_ID` 和完整的 `VERSION`，例如 `22.03` 和 `22.03 (LTS-SP3)`。Debian 按 `VERSION_ID=12` 匹配。系统信息缺失或不匹配时，字符串和内存优化库仍可安装。
 
 例如，鲲鹏 950 在 openEuler 24.03 LTS SP3 上安装后，目录中只有以下两项。
 
@@ -23,22 +23,29 @@ libkpglibc_sve_950.so.1.0.4
 
 ## 构建 RPM
 
-在 aarch64 构建机上准备 `rpm-build`、CMake、GCC、G++、Make 和 `/usr/bin/xmllint`（openEuler 由 `libxml2` 提供）。在 KPGLIBC 仓库根目录执行以下命令。
+以 openEuler aarch64 构建机为例，安装 `rpm-build`、CMake、GCC、G++、Make 和提供 `/usr/bin/xmllint` 的 `libxml2`。在 kpglibc 仓库根目录执行以下命令。`git archive HEAD` 只打包已提交的内容，请先确认 spec 与 `dependence.xml` 中的版本一致。
 
 ```bash
+version=$(rpmspec -q --srpm --qf '%{VERSION}' spec/kpglibc.spec)
 mkdir -p ~/rpmbuild/SOURCES
-git archive --prefix=kpglibc-1.0.4/ HEAD -o ~/rpmbuild/SOURCES/kpglibc-1.0.4.tar.gz
+git archive --prefix="kpglibc-$version/" -o "$HOME/rpmbuild/SOURCES/kpglibc-$version.tar.gz" HEAD
 rpmbuild -ba spec/kpglibc.spec
 ```
 
-源码归档版本须与 spec 和 `dependence.xml` 一致。生成的二进制 RPM 位于 `~/rpmbuild/RPMS/aarch64/`。
-
 ## 安装、升级与检查
 
-首次安装前请检查目标目录是否有同名的手工安装文件或链接。请使用本次构建生成的 RPM 文件名。
+二进制 RPM 位于 `~/rpmbuild/RPMS/aarch64/`。发行号可能包含发行版后缀。在同一终端校验本次构建的 RPM。若在其他机器安装，请在安装机上将 `pkg` 设为实际的 RPM 文件路径，再执行最后一条校验命令。
 
 ```bash
-sudo rpm -Uvh ~/rpmbuild/RPMS/aarch64/kpglibc-1.0.4-1.aarch64.rpm
+release=$(rpmspec -q --srpm --qf '%{RELEASE}' spec/kpglibc.spec)
+pkg="$HOME/rpmbuild/RPMS/aarch64/kpglibc-$version-$release.aarch64.rpm"
+rpm -K "$pkg"
+```
+
+校验失败时请停止安装。首次安装时，RPM 会拒绝覆盖同名文件或链接。升级时，若通用链接指向已安装包以外的库，RPM 也会停止安装。请先核对并备份冲突文件。
+
+```bash
+sudo rpm -Uvh "$pkg"
 ls -l /usr/local/kpglibc/lib/
 readlink -e /usr/local/kpglibc/lib/libkpglibc.so
 rpm -V kpglibc
